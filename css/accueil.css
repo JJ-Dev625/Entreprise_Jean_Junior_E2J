@@ -1,0 +1,817 @@
+/* =============================================================
+   VARIABLES & CONFIGURATION GLOBALE
+   ============================================================= */
+:root {
+    --primary-blue: #0d1b2a;
+    --accent-blue: #0077b6;
+    --accent-green: #2a9d8f;
+    --accent-gold: #e9c46a;
+    --bg-light: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    padding-bottom: 70px;
+}
+
+/* =============================================================
+   EN-TÊTE / NAVIGATION DESKTOP
+   ============================================================= */
+.header-desktop {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+}
+
+.logo-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.logo-brand h1 {
+    font-size: 1.25rem;
+    color: var(--primary-blue);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.logo-brand p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-blue);
+}
+
+.btn-contact {
+    background-color: var(--accent-blue);
+    color: #ffffff !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease !important;
+}
+
+.btn-contact:hover {
+    background-color: var(--primary-blue) !important;
+}
+
+/* =============================================================
+   SECTION HERO (AVEC DIAPORAMA)
+   ============================================================= */
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+    color: #ffffff;
+    text-align: center;
+    padding: 80px 20px;
+    overflow: hidden;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-slides-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 1s ease-in-out;
+    opacity: 0;
+}
+
+.hero-slide.active {
+    opacity: 0.25;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Réduisez l'opacité (ex: de 0.8 ou 0.9 à 0.4 ou 0.5) */
+    background-color: rgba(11, 25, 45, 0.02); /* Un bleu très sombre mais transparent à 45% */
+    z-index: 1;
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--accent-gold);
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.hero-content h2 span {
+    color: var(--accent-gold);
+}
+
+.hero-content p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.btn-hero {
+    display: inline-block;
+    background-color: var(--accent-gold);
+    color: var(--primary-blue);
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-hero:hover {
+    transform: translateY(-2px);
+    background-color: #f4d06f;
+}
+
+/* =============================================================
+   SECTION À PROPOS
+   ============================================================= */
+.about-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.about-container {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 40px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 1.8rem;
+    color: var(--primary-blue);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;           /* Laisse l'image garder ses proportions naturelles */
+    object-fit: contain;    /* Empêche l'image d'être rognée ou coupée */
+    border-radius: 1.5rem;  /* Garde les coins arrondis */
+    display: block;
+}
+/* =============================================================
+   SECTION SERVICES
+   ============================================================= */
+.services-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.section-header-center {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 119, 182, 0.1);
+    color: var(--accent-blue);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-header-center h2 {
+    font-size: 2rem;
+    color: var(--primary-blue);
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.section-header-center p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-img-top img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.card-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.icon-box {
+    width: 38px;
+    height: 38px;
+    background: rgba(0, 119, 182, 0.1);
+    color: var(--accent-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.card-icon-title h3 {
+    font-size: 1.1rem;
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.card-body p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* =============================================================
+   SECTION PROVINCES (的设计 - Design optimisé)
+   ============================================================= */
+.provinces-grid-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.provinces-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 30px;
+}
+
+.province-card-item {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.province-card-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-blue);
+}
+
+/* Conteneur de l'image agrandi pour laisser respirer le visuel portrait */
+.province-card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: auto; /* Laisse l'image s'adapter naturellement à sa hauteur sans forcer de bloc vide */
+    aspect-ratio: 4 / 5; /* Conserve un format portrait harmonieux (ajustez selon le format exact de vos affiches) */
+    background-color: #0b192d;
+    overflow: hidden;
+}
+
+.province-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Affiche l'image en entier sans rien rogner */
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+
+.province-card-item:hover .province-card-img-wrapper img {
+    transform: scale(1.03);
+}
+
+/* Optionnel : On masque l'overlay gradient si l'image se suffit à elle-même, 
+   ou on le garde léger si vous préférez un effet fondu */
+.province-card-img-overlay {
+    display: none; 
+}
+
+/* Nom de la province géré directement dans le corps ou positionné proprement */
+.province-card-img-wrapper h3 {
+    display: none; /* Le nom est déjà présent graphiquement dans votre superbe affiche */
+}
+
+.province-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    justify-content: space-between;
+    background-color: #ffffff;
+}
+
+.province-card-body p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-province-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    padding: 12px 0;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.3s ease;
+}
+
+.btn-province-link:hover {
+    background-color: var(--primary-blue);
+}
+
+
+
+/* =============================================================
+   PIED DE PAGE & NAVIGATION MOBILE
+   ============================================================= */
+.footer {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    padding: 50px 20px 20px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.footer-brand-logo img, .footer-brand-logo .footer-logo-box {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: var(--accent-blue);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.footer-col p {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.footer-col h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.social-links a {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--accent-blue);
+}
+
+.footer-contact-info {
+    color: var(--accent-gold) !important;
+    font-weight: 600;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+/* Barre de navigation mobile inférieure */
+.mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 8px 0;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.mobile-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: 600;
+    gap: 3px;
+}
+
+.mobile-bottom-nav a i {
+    font-size: 1.1rem;
+}
+
+.mobile-bottom-nav a.active {
+    color: var(--accent-blue);
+}
+
+/* =============================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ============================================================= */
+@media screen and (max-width: 900px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .header-desktop .nav-links:not(.mobile-allowed) {
+        display: none; 
+    }
+    
+    .mobile-bottom-nav {
+        display: flex; 
+    }
+
+    .hero-section {
+        padding: 50px 15px;
+        min-height: 60vh;
+    }
+
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-header-center h2 {
+        font-size: 1.6rem;
+    }
+}
+
+.brand-logo-img-tag {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* --- Amélioration de la section À propos --- */
+.about-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.about-feature-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.about-feature-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateX(4px);
+}
+
+.about-icon-box {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    background: rgba(0, 119, 182, 0.1);
+    color: var(--accent-blue);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.about-icon-box.warning {
+    background: rgba(233, 196, 106, 0.15);
+    color: #d97706;
+}
+
+.about-icon-box.success {
+    background: rgba(42, 157, 143, 0.1);
+    color: var(--accent-green);
+}
+
+.about-feature-card div strong {
+    color: var(--primary-blue);
+    display: block;
+    margin-bottom: 3px;
+}
+
+.about-slogan-box {
+    background: linear-gradient(135deg, rgba(0, 119, 182, 0.05), rgba(13, 27, 42, 0.05));
+    border-left: 4px solid var(--accent-blue);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    margin-top: 20px;
+}
+
+.about-slogan-box p {
+    margin: 0 !important;
+    color: var(--primary-blue) !important;
+    font-size: 0.95rem;
+}
+/* --- Mise en page propre des cartes services --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-img-top img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.card-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.icon-box {
+    width: 38px;
+    height: 38px;
+    background: rgba(0, 119, 182, 0.1);
+    color: var(--accent-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.card-icon-title h3 {
+    font-size: 1.1rem;
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.card-body p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Pied de carte avec badge et lien en savoir plus */
+.card-footer-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-read-more {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-read-more:hover {
+    color: var(--primary-blue);
+    transform: translateX(3px);
+}

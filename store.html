@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E2J Store - Marketplace & E-commerce</title>
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Feuille de style dédiée -->
+    <link rel="stylesheet" href="css/store2.css">
+</head>
+<body class="marketplace-body">
+
+    <!-- Header & Barre de recherche moderne -->
+    <header class="market-header">
+        <div class="market-nav-container">
+            <div class="market-top-row">
+                <a href="index.html" class="market-brand">
+                    <img src="images/logo.jpg" alt="Logo E2J" class="market-logo-img">
+                    <span>E2J Store</span>
+                </a>
+                
+                <div class="market-actions">
+                    <a href="cart.html" class="market-action-btn">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Barre de recherche avancée avec icônes -->
+            <form action="store.html" method="GET" class="market-search-bar">
+                <button type="button" class="search-icon-left" onclick="alert('Scan par image bientôt disponible')">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+                <input type="text" name="q" placeholder="Rechercher un produit, service, accessoire...">
+                <div class="search-action-icons">
+                    <button type="button" onclick="alert('Recherche vocale')"><i class="fa-solid fa-microphone"></i></button>
+                    <button type="submit" class="search-submit-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </form>
+
+            <!-- Cartes d'accès rapide horizontales -->
+            <div class="market-quick-cards">
+                <a href="#categories" class="quick-card-item">
+                    <div class="quick-card-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div class="quick-card-text">Explorer les rayons</div>
+                </a>
+                <a href="accueil.html" class="quick-card-item">
+                    <div class="quick-card-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <div class="quick-card-text">Demander un devis</div>
+                </a>
+                <a href="store.html" class="quick-card-item">
+                    <div class="quick-card-icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="quick-card-text">Top Produits</div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barre de catégories horizontale (Filtres ovales) -->
+    <div class="market-categories-bar" id="categories">
+        <div class="categories-scroll">
+            <button class="cat-pill active" data-category="all"><i class="fa-solid fa-border-all"></i> Tout voir</button>
+            <button class="cat-pill" data-category="hightech"><i class="fa-solid fa-laptop"></i> High-Tech</button>
+            <button class="cat-pill" data-category="vetements"><i class="fa-solid fa-shirt"></i> Vêtements & Mode</button>
+            <button class="cat-pill" data-category="impression"><i class="fa-solid fa-print"></i> Impression</button>
+            <button class="cat-pill" data-category="services"><i class="fa-solid fa-toolbox"></i> Services pro</button>
+        </div>
+    </div>
+    
+   <!-- Filtre géographique par Province -->
+<div class="market-province-filter" style="padding: 0 16px 15px 16px; display: flex; align-items: center; gap: 10px;">
+    <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);"><i class="fa-solid fa-map-pin"></i> Province :</span>
+    <select id="province-select" style="padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: 0.8rem; font-weight: 600; color: var(--text-main);">
+        <option value="all">Toutes les provinces (National)</option>
+        <option value="Estuaire">1. Estuaire (Libreville)</option>
+        <option value="Haut-Ogooué">2. Haut-Ogooué (Franceville)</option>
+        <option value="Moyen-Ogooué">3. Moyen-Ogooué (Lambaréné)</option>
+        <option value="Ngounié">4. Ngounié (Mouila)</option>
+        <option value="Nyanga">5. Nyanga (Tchibanga)</option>
+        <option value="Ogooué-Ivindo">6. Ogooué-Ivindo (Makokou)</option>
+        <option value="Ogooué-Lolo">7. Ogooué-Lolo (Koulamoutou)</option>
+        <option value="Ogooué-Maritime">8. Ogooué-Maritime (Port-Gentil)</option>
+        <option value="Woleu-Ntem">9. Woleu-Ntem (Oyem)</option>
+    </select>
+</div>
+
+    <!-- Contenu Principal (Grille Produits) -->
+    <main class="market-main">
+        
+        <!-- Bannière d'accueil -->
+        <section class="market-hero-banner" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: #ffffff; padding: 24px; border-radius: 16px; margin-bottom: 20px;">
+            <span class="banner-tag" style="background: rgba(37, 99, 235, 0.3); color: #93c5fd; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;">LIVRAISON NATIONALE 9 PROVINCES</span>
+            <h1 style="font-size: 1.35rem; font-weight: 800; margin: 8px 0;">Le meilleur d'E2J directement chez vous</h1>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin: 0; line-height: 1.4;">Commandez en gros ou au détail, profitez de prix compétitifs et d'une logistique sécurisée à travers tout le Gabon.</p>
+        </section>
+
+        <div class="section-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2 style="font-size: 1.1rem; font-weight: 700; margin: 0;">Produits Populaires</h2>
+            <span id="product-count" style="font-size: 0.75rem; color: var(--text-muted);">0 article(s) trouvé(s)</span>
+        </div>
+
+        <!-- Grille des produits (Gérée dynamiquement par JS) -->
+        <div class="market-grid" id="product-grid">
+            <!-- Les articles s'injecteront automatiquement ici -->
+        </div>
+    </main>
+
+    <!-- Pied de page uniformisé -->
+    <footer class="detail-footer">
+        <p>&copy; 2026 E2J - Entreprise Jean Junior. Tous droits réservés. | N° PNPE : D18271-2025-B1</p>
+    </footer>
+
+    <!-- Barre de navigation mobile (Bottom Nav) -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="bottom-nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Accueil</span>
+        </a>
+        <a href="accueil.html" class="bottom-nav-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Services</span>
+        </a>
+        <a href="store.html" class="bottom-nav-item active">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Commander</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="alert('Section À propos')">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>À propos</span>
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="alert('Contact : 074 45 05 75')">
+            <i class="fa-solid fa-phone"></i>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <!-- Script externe gérant les produits et les filtres -->
+    <script src="js/store.js"></script>
+</body>
+</html>

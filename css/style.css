@@ -1,0 +1,240 @@
+/* ==========================================
+   STYLES GLOBAUX DE LA PAGE PORTAIL (THÈME CLAIR)
+   ========================================== */
+* {
+    box-sizing: border-box;
+}
+
+body.portal-body {
+    background-color: #f8fafc; /* Fond clair et moderne identique au site principal */
+    color: #1e293b;            /* Texte sombre bien lisible */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+.portal-container {
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   EN-TÊTE DU PORTAIL
+   ========================================== */
+.portal-header {
+    margin-bottom: 25px;
+}
+
+.portal-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--accent-blue, #0077b6);
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.portal-header h1 {
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    color: #0d1b2a;
+}
+
+.portal-header p {
+    font-size: 1.05rem;
+    color: #64748b; /* Gris neutre professionnel */
+}
+
+/* ==========================================
+   SECTION CARTE INTERACTIVE NATIONALE
+   ========================================== */
+.portal-map-section {
+    width: 100%;
+    background: #ffffff; /* Fond blanc propre */
+    border: 1px solid #e2e8f0; /* Bordure subtile */
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.portal-map-section h3 {
+    font-size: 1.2rem;
+    color: #0d1b2a;
+    margin-bottom: 5px;
+}
+
+.portal-map-section p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+#portal-map {
+    width: 100%;
+    height: 280px;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+/* ==========================================
+   SECTION DE CHOIX D'ACCÈS & CARTES INFORMATIVES
+   ========================================== */
+.portal-section-title {
+    font-size: 1.4rem;
+    color: #0d1b2a;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.portal-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 35px;
+    width: 100%;
+}
+
+.portal-card {
+    background: #ffffff; /* Fond blanc pour les cartes */
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px 25px;
+    text-align: center;
+    color: #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Cartes purement informatives (non cliquables) */
+.portal-card.info-only {
+    cursor: default;
+    justify-content: flex-start;
+}
+
+.portal-card.info-only:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-blue, #0077b6);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.portal-icon {
+    font-size: 2.5rem;
+    color: var(--accent-blue, #0077b6); /* Couleur d'accentuation principale */
+    margin-bottom: 15px;
+}
+
+.portal-card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #0d1b2a;
+}
+
+.portal-card p {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   BOUTONS D'ACTION INTÉGRÉS DANS LES CARTES
+   ========================================== */
+.portal-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    background-color: var(--accent-blue, #0077b6);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    width: 100%;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.portal-card-btn:hover {
+    background-color: #0d1b2a;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   GRAND BOUTON CTA DE REDIRECTION
+   ========================================== */
+.portal-cta-container {
+    margin-top: 10px;
+    margin-bottom: 35px;
+    display: flex;
+    justify-content: center;
+}
+
+.portal-main-cta {
+    background: linear-gradient(135deg, #0077b6, #0d1b2a);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.portal-main-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 119, 182, 0.4);
+}
+
+/* ==========================================
+   PIED DE PAGE
+   ========================================== */
+.portal-footer {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE (Écrans < 768px)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    body.portal-body {
+        padding: 15px 10px;
+    }
+
+    .portal-choices {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .portal-header h1 {
+        font-size: 2rem;
+    }
+    
+    .portal-card {
+        padding: 25px 20px;
+    }
+    
+    #portal-map {
+        height: 220px;
+    }
+}

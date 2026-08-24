@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Service - E2J</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/accueil.css">
+    <style>
+        /* Styles spécifiques pour la page de détail */
+        .service-detail-section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .service-detail-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .service-detail-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        .service-detail-body {
+            padding: 40px;
+        }
+        .service-detail-body h1 {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        .service-detail-body p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        .service-features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        .service-features-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .service-features-list li i {
+            color: var(--accent-blue);
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: color 0.2s;
+        }
+        .btn-back:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Desktop simple -->
+    <header class="header-desktop">
+        <a href="index.html" class="logo-brand">
+            <img src="images/logo.jpg" alt="Logo E2J" class="brand-logo-img-tag">
+            <div>
+                <span class="logo-title">E2J</span>
+                <p>Entreprise Jean Junior</p>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Accueil</a>
+            <a href="index.html#services"><i class="fa-solid fa-layer-group"></i> Services</a>
+            <a href="service.html" class="btn-contact"><i class="fa-solid fa-cart-shopping"></i> Commander</a>
+        </nav>
+    </header>
+
+    <!-- Contenu dynamique du service -->
+    <main class="service-detail-section">
+        <a href="accueil.html#services" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Retour aux services</a>
+        
+        <div class="service-detail-card">
+            <img id="serv-img" src="" alt="Visuel du service" class="service-detail-img">
+            <div class="service-detail-body">
+                <span id="serv-badge" class="section-subtitle">Badge</span>
+                <h1 id="serv-title">Titre du service</h1>
+                <p id="serv-desc">Description complète...</p>
+                
+                <h3 style="margin-bottom: 15px; color: var(--primary-blue);">Ce qui est inclus :</h3>
+                <ul id="serv-list" class="service-features-list">
+                    <!-- Injecté par JS -->
+                </ul>
+
+                <a href="service.html" class="btn-hero" style="display:inline-block; text-align:center;">Commander ce service maintenant</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script de chargement dynamique -->
+    <script>
+        // Base de données des services
+        const servicesData = {
+            "bureautique": {
+                title: "Bureautique & Impression Professionnelle",
+                badge: "9 Provinces - Hubs Locaux",
+                image: "images/bi.jpg",
+                desc: "Notre pôle bureautique vous accompagne dans toutes vos tâches administratives et scolaires du quotidien. Profitez d'équipements modernes pour un rendu irréprochable et rapide.",
+                points: [
+                    "Saisie de documents et mise en page professionnelle",
+                    "Impression et photocopie (Noir & Blanc et Couleur HD)",
+                    "Numérisation sécurisée et envoi par email",
+                    "Reliure spirale et plastification de documents"
+                ]
+            },
+            "sublimation": {
+                title: "Sublimation sur Aluminium",
+                badge: "Haut de Gamme & Sur-mesure",
+                image: "images/sub.jpg",
+                desc: "Valorisez votre image de marque avec nos plaques professionnelles et signalétiques en aluminium sublimé. Un rendu ultra-brillant, durable et résistant aux intempéries.",
+                points: [
+                    "Plaques professionnelles pour cabinets et bureaux",
+                    "Signalétique d'entreprise haut de gamme",
+                    "Trophées et plaques commémoratives personnalisées",
+                    "Finition métal brossé ou blanc brillant"
+                ]
+            },
+            "textile": {
+                title: "Impression Textile & Goodies",
+                badge: "Particuliers & Entreprises",
+                image: "images/imp.jpg",
+                desc: "Donnez vie à vos projets vestimentaires. Que ce soit pour des uniformes scolaires, des tenues d'entreprise ou des événements, nous imprimons vos designs avec précision.",
+                points: [
+                    "Personnalisation de t-shirts, polos et casquettes",
+                    "Uniformes scolaires et tenues professionnelles",
+                    "Goodies textiles et sacs publicitaires",
+                    "Techniques résistantes au lavage intensif"
+                ]
+            },
+            "ecommerce": {
+                title: "Vente en Ligne & E-commerce",
+                badge: "Livraison Nationale 9 Provinces",
+                image: "images/ecom.jpg",
+                desc: "Commandez en gros ou au détail parmi notre large catalogue d'articles divers. Nous assurons une logistique sécurisée et rapide à travers tout le territoire gabonais.",
+                points: [
+                    "Catalogue diversifié (High-tech, mode, accessoires)",
+                    "Tarifs compétitifs pour particuliers et revendeurs",
+                    "Paiement sécurisé et suivi de commande",
+                    "Livraison garantie dans les 9 provinces du Gabon"
+                ]
+            },
+            "numerique": {
+                title: "Création Numérique & Web",
+                badge: "Web & Design Graphique",
+                image: "images/crea.jpg",
+                desc: "Propulsez votre visibilité sur Internet. De la création de votre identité visuelle au développement de votre site web, nous concrétisons vos ambitions digitales.",
+                points: [
+                    "Conception de logos et chartes graphiques",
+                    "Création de visuels publicitaires percutants",
+                    "Développement de sites web vitrines et applications",
+                    "Optimisation de votre présence en ligne"
+                ]
+            },
+            "multimedia": {
+                title: "Multimédia & High-Tech",
+                badge: "Matériel & Importation",
+                image: "images/mlt.jpg",
+                desc: "Équipez-vous avec du matériel informatique de qualité. Nous proposons une sélection d'accessoires connectés et gérons vos commandes spéciales.",
+                points: [
+                    "Vente d'ordinateurs, périphériques et accessoires",
+                    "Matériel de bureau et outils connectés",
+                    "Gestion de commandes spéciales (ex: Alibaba / import)",
+                    "Conseil et accompagnement technique"
+                ]
+            },
+            "formations": {
+                title: "Stages & Formations Pratiques",
+                badge: "Apprentissage & Compétences",
+                image: "images/stg.png",
+                desc: "Transmettez ou acquérez de nouvelles compétences grâce à nos programmes de formation rigoureux encadrés par des professionnels du secteur.",
+                points: [
+                    "Formations aux techniques d'impression et sublimation",
+                    "Initiation au développement web et codage",
+                    "Maîtrise des outils bureautiques et e-commerce",
+                    "Cadre idéal pour stages académiques et professionnels"
+                ]
+            },
+            "embauche": {
+                title: "Embauche & Mobilité Interprovinciale",
+                badge: "Carrière & Opportunités",
+                image: "images/emb.jpg",
+                desc: "E2J recrute, forme et déploie ses talents au cœur des 9 provinces. Offrez-vous une flexibilité unique pour évoluer professionnellement au sein de notre réseau.",
+                points: [
+                    "Recrutement local au cœur de nos régions",
+                    "Programmes de formation continue interne",
+                    "Opportunités de mobilité entre nos succursales",
+                    "Impact socio-économique et valorisation des talents"
+                ]
+            }
+        };
+
+        // Récupérer le service stocké dans le navigateur
+        const serviceId = localStorage.getItem('selectedService');
+
+        // Récupérer les données ou afficher l'erreur
+        const data = servicesData[serviceId] || {
+            title: "Service non trouvé",
+            badge: "Erreur",
+            image: "images/hero-1.jpg",
+            desc: "Désolé, les informations de ce service sont introuvables.",
+            points: ["Veuillez retourner à l'accueil pour choisir un service valide."]
+        };
+
+        // Injection des données dans le HTML
+        document.getElementById('serv-title').innerText = data.title;
+        document.getElementById('serv-badge').innerHTML = <i class="fa-solid fa-circle-info"></i> ${data.badge};
+        document.getElementById('serv-img').src = data.image;
+        document.getElementById('serv-desc').innerText = data.desc;
+
+        const listContainer = document.getElementById('serv-list');
+        listContainer.innerHTML = "";
+        data.points.forEach(point => {
+            listContainer.innerHTML += <li><i class="fa-solid fa-check-circle"></i> ${point}</li>;
+        });
+    </script>
+</body>
+</html>

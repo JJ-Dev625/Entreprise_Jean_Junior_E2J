@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E2J - Portail Officiel | Hub National & E-commerce</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS pour la carte interactive -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Lien vers la feuille de style externe -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="portal-body">
+
+    <div class="portal-container">
+        <!-- En-tête du Portail (Logo & Titre) -->
+        <header class="portal-header">
+            <img src="images/logo.jpg" alt="Logo E2J" class="portal-logo">
+            <h1>E2J</h1>
+            <p>Présent dans les 9 provinces et chefs-lieux du Gabon</p>
+        </header>
+
+        <!-- Section Carte Interactive Nationale -->
+        <section class="portal-map-section">
+            <h3>Nos Implantations dans les Chefs-Lieux</h3>
+            <p>Explorez nos points de service et de couverture à travers le territoire national.</p>
+            <div id="portal-map"></div>
+        </section>
+
+        <!-- Section d'orientation : Les deux pôles de l'entreprise -->
+        <main class="portal-main-content">
+            <h2 class="portal-section-title">Choisissez votre espace</h2>
+            
+            <div class="portal-choices">
+                
+                <!-- Carte interactive 1 : Hub Services & Impressions -->
+                <div class="portal-card interactive-card">
+                    <div class="portal-card-content">
+                        <div class="portal-icon"><i class="fa-solid fa-print"></i></div>
+                        <h2>Hub Services & Impression</h2>
+                        <p>Bureautique, sublimation sur aluminium, impression textile, création web, formations et prestations professionnelles.</p>
+                        <!-- Bouton de redirection vers le site principal / services -->
+                        <a href="accueil.html" class="portal-card-btn">
+                            <i class="fa-solid fa-arrow-right"></i> Accéder aux services
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Carte interactive 2 : Boutique & Vente en Ligne -->
+                <div class="portal-card interactive-card">
+                    <div class="portal-card-content">
+                        <div class="portal-icon"><i class="fa-solid fa-store"></i></div>
+                        <h2>Boutique & Vente en Ligne</h2>
+                        <p>Découvrez notre vaste catalogue d'articles : électronique, électroménager, vêtements, chaussures et accessoires high-tech.</p>
+                        <!-- Bouton de redirection vers la nouvelle page boutique globale -->
+                        <a href="store.html" class="portal-card-btn">
+                            <i class="fa-solid fa-arrow-right"></i> Explorer la boutique
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Pied de page du portail -->
+        <footer class="portal-footer">
+            <p>&copy; 2026 E2J - Entreprise Jean Junior. Tous droits réservés. | N° PNPE : D18271-2025-B1</p>
+        </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialisation de la carte centrée sur le Gabon
+        const map = L.map('portal-map').setView([-0.8037, 11.6094], 6);
+
+        // Fond de carte OpenStreetMap épuré
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Liste des chefs-lieux de province du Gabon
+        const chefsLieux = [
+            { name: "Libreville", lat: 0.3901, lng: 9.4536, province: "Estuaire (Hub Principal)", slug: "estuaire" },
+            { name: "Port-Gentil", lat: -0.7193, lng: 8.7815, province: "Ogooué-Maritime", slug: "ogooue-maritime" },
+            { name: "Franceville", lat: -1.6333, lng: 13.5833, province: "Haut-Ogooué", slug: "haut-ogooue" },
+            { name: "Oyem", lat: 1.6000, lng: 11.5833, province: "Woleu-Ntem", slug: "woleu-ntem" },
+            { name: "Lambaréné", lat: -0.7000, lng: 10.2400, province: "Moyen-Ogooué", slug: "moyen-ogooue" },
+            { name: "Mouila", lat: -1.8687, lng: 11.0559, province: "Ngounié", slug: "ngounie" },
+            { name: "Tchibanga", lat: -2.8489, lng: 11.0036, province: "Nyanga", slug: "nyanga" },
+            { name: "Koulamoutou", lat: -1.1275, lng: 12.4850, province: "Ogooué-Lolo", slug: "ogooue-lolo" },
+            { name: "Makokou", lat: 0.5738, lng: 12.8642, province: "Ogooué-Ivindo", slug: "ogooue-ivindo" }
+        ];
+
+        // Ajout des marqueurs sur la carte
+        chefsLieux.forEach(ville => {
+            L.marker([ville.lat, ville.lng]).addTo(map)
+                .bindPopup(`<b>E2J - ${ville.name}</b><br>Province : ${ville.province}`);
+        });
+    </script>
+</body>
+</html>

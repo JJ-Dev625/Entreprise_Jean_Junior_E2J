@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E2J - Boutique & Services Locaux</title>
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Police Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Style CSS spécifique boutique -->
+    <link rel="stylesheet" href="css/boutique.css">
+</head>
+<body class="province-detail-page">
+
+    <!-- En-tête -->
+    <header class="detail-header">
+        <div class="header-container">
+            <a href="accueil.html" class="brand-logo">
+                <div class="logo-box">E2J</div>
+                <div class="logo-texts">
+                    <h1>Boutique Hub</h1>
+                    <p>Entreprise Jean Junior</p>
+                </div>
+            </a>
+            <a href="#" id="btn-back-province" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Retour au Hub
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main class="main-content">
+        <!-- Section Héro du Hub -->
+        <section class="province-hero">
+            <div>
+                <div class="badge-region">
+                    <i class="fa-solid fa-store"></i> <span id="hub-badge-prov">Province</span>
+                </div>
+                <h2 id="hub-name">Nom du Hub</h2>
+                <p id="hub-description">Chargement des informations...</p>
+            </div>
+            <div>
+                <img id="province-blason" src="" alt="Blason de la province">
+            </div>
+        </section>
+
+        <!-- Filtres par Catégories -->
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all"><i class="fa-solid fa-border-all"></i> Tout voir</button>
+                <button class="filter-btn" data-category="bureautique"><i class="fa-solid fa-print"></i> Bureautique</button>
+                <button class="filter-btn" data-category="textile"><i class="fa-solid fa-shirt"></i> Vêtements & Mode</button>
+                <button class="filter-btn" data-category="sublimation"><i class="fa-solid fa-image"></i> Sublimation & Portraits</button>
+                <button class="filter-btn" data-category="electro"><i class="fa-solid fa-blender"></i> Électroménager</button>
+            </div>
+        </section>
+
+        <!-- Section du Catalogue / Produits -->
+        <section class="section-block">
+            <h3 class="section-title">
+                <i class="fa-solid fa-boxes-stacked"></i> Produits & Services disponibles dans ce Hub
+            </h3>
+            <div id="hub-services-grid" class="spots-grid">
+                <!-- Injection dynamique des produits -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="detail-footer">
+        <p>&copy; 2026 E2J (Entreprise Jean Junior). Tous droits réservés.</p>
+    </footer>
+
+    <!-- Script de gestion du catalogue et des filtres -->
+    <script>
+        // Catalogue global des produits E2J avec leurs catégories
+        const catalogueProduits = {
+            "Bureautique avancée": { cat: "bureautique", img: "./images/pg.jpg", desc: "Saisie, traitement de documents et secrétariat pro.", status: "🟢 Retrait Immédiat" },
+            "Impression grand format": { cat: "bureautique", img: "./images/arbo.jpg", desc: "Affiches, plans et supports publicitaires.", status: "🟢 Retrait Immédiat" },
+            "T-shirt E2J Personnalisé": { cat: "textile", img: "./images/mer.jpg", desc: "Vêtements de qualité aux couleurs de la structure.", status: "🟢 Retrait Immédiat" },
+            "Chaussures & Sneakers": { cat: "textile", img: "./images/pon.jpg", desc: "Modèles tendances disponibles en stock.", status: "🚚 Sur commande (48h)" },
+            "Portrait sublimé sur bois/verre": { cat: "sublimation", img: "./images/le.jpg", desc: "Immortalisez vos plus beaux moments en haute définition.", status: "🟢 Retrait Immédiat" },
+            "Mugs & Badges personnalisés": { cat: "sublimation", img: "./images/plp.jpg", desc: "Sublimation sur objets pour vos événements.", status: "🟢 Retrait Immédiat" },
+            "Mixeur & Électro ménager": { cat: "electro", img: "./images/pb.jpg", desc: "Petits appareils électroménagers du quotidien.", status: "🚚 Stock Central (72h)" }
+        };
+
+        const provincesDatabase = {
+          estuaire: {
+            name: "Province de l'Estuaire",
+            blason: "./images/g1.jpg",
+            hubs: [
+              { id: "libreville", name: "Hub Principal Libreville", quarter: "Centre-Ville", contact: "+241 07 00 00 00", schedule: "Lun - Sam : 08h00 - 18h00", 
+                services: ["Bureautique avancée", "Impression grand format", "T-shirt E2J Personnalisé", "Chaussures & Sneakers", "Portrait sublimé sur bois/verre", "Mugs & Badges personnalisés", "Mixeur & Électro ménager"] 
+              },
+              { id: "owendo", name: "Antenne Owendo", quarter: "Près du Port", contact: "+241 06 00 00 01", schedule: "Lun - Sam : 08h30 - 17h00", 
+                services: ["Bureautique avancée", "T-shirt E2J Personnalisé", "Portrait sublimé sur bois/verre"] 
+              }
+            ]
+          },
+          "haut-ogooue": {
+            name: "Province du Haut-Ogooué",
+            blason: "./images/g2.jpg",
+            hubs: [
+              { id: "franceville", name: "Succursale Franceville", quarter: "Potos", contact: "+241 06 11 22 33", schedule: "Lun - Sam : 08h00 - 17h30", 
+                services: ["Bureautique avancée", "T-shirt E2J Personnalisé", "Portrait sublimé sur bois/verre", "Mixeur & Électro ménager"] 
+              }
+            ]
+          }
+          // (Les autres provinces suivent la même structure de liste de services)
+        };
+
+        // Fallback par défaut si la province n'est pas trouvée
+        provincesDatabase["moyen-ogooue"] = provincesDatabase.estuaire;
+        provincesDatabase["ngounie"] = provincesDatabase.estuaire;
+        provincesDatabase["nyanga"] = provincesDatabase.estuaire;
+        provincesDatabase["ogooue-ivindo"] = provincesDatabase.estuaire;
+        provincesDatabase["ogooue-lolo"] = provincesDatabase.estuaire;
+        provincesDatabase["ogooue-maritime"] = provincesDatabase.estuaire;
+        provincesDatabase["woleu-ntem"] = provincesDatabase.estuaire;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const provinceSlug = urlParams.get("province") || "estuaire";
+            const hubId = urlParams.get("hub") || "libreville";
+
+            const provinceData = provincesDatabase[provinceSlug] || provincesDatabase["estuaire"];
+            const currentHub = provinceData.hubs.find(h => h.id === hubId) || provinceData.hubs[0];
+
+            // Remplissage des infos du hub
+            document.getElementById("hub-badge-prov").textContent = provinceData.name;
+            document.getElementById("province-blason").src = provinceData.blason;
+            document.getElementById("hub-name").textContent = currentHub.name;
+            document.getElementById("hub-description").innerHTML = `<strong>Quartier :</strong> ${currentHub.quarter}<br><strong>Contact :</strong> ${currentHub.contact}<br><strong>Horaires :</strong> ${currentHub.schedule}`;
+            document.getElementById("btn-back-province").href = `detail.html?province=${provinceSlug}`;
+
+            // Fonction d'affichage de la grille
+            const servicesGrid = document.getElementById("hub-services-grid");
+
+            function renderProducts(filterCat = "all") {
+                let htmlContent = "";
+                
+                currentHub.services.forEach(serviceName => {
+                    const prodInfo = catalogueProduits[serviceName] || { cat: "bureautique", img: "./images/pg.jpg", desc: "Service disponible chez E2J.", status: "🟢 Disponible" };
+
+                    // Filtrage par catégorie
+                    if (filterCat === "all" || prodInfo.cat === filterCat) {
+                        htmlContent += `
+                            <div class="spot-card" data-category="${prodInfo.cat}">
+                                <div class="spot-card-img">
+                                    <img src="${prodInfo.img}" alt="${serviceName}">
+                                </div>
+                                <div class="spot-card-body">
+                                    <span class="stock-badge">${prodInfo.status}</span>
+                                    <h4>${serviceName}</h4>
+                                    <p>${prodInfo.desc}</p>
+                                    <button class="btn-shop-hub" onclick="alert('Commande validée pour : ${serviceName} à ${currentHub.name}')">
+                                        <i class="fa-solid fa-cart-plus"></i> Commander / Réserver
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                if(htmlContent === "") {
+                    htmlContent = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 30px;">Aucun produit disponible dans cette catégorie pour ce point de service.</p>`;
+                }
+
+                servicesGrid.innerHTML = htmlContent;
+            }
+
+            // Initialisation de l'affichage
+            renderProducts("all");
+
+            // Gestion des clics sur les boutons de filtre
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            filterButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterButtons.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    const category = btn.getAttribute("data-category");
+                    renderProducts(category);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
